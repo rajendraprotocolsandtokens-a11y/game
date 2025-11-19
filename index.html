@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shrurush — Christmas Catch & Win</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loading" class="overlay center">
+  <img id="logo" src="https://i.imgur.com/your-placeholder-logo.png" alt="Shrurush Logo">
+  <div class="loader"></div>
+  <p>Loading Shrurush Christmas Game...</p>
+</div>
+
+<!-- Main container -->
+<div id="app" class="hidden">
+
+  <!-- Header / Branded UI -->
+  <header class="brand">
+    <div class="brand-left">
+      <img id="headerLogo" src="https://i.imgur.com/your-placeholder-logo.png" alt="Shrurush" />
+      <div>
+        <h1>Shrurush</h1>
+        <small>Anti-tarnish Jewellery — Christmas Catch & Win</small>
+      </div>
+    </div>
+    <div class="brand-right">
+      <a class="btn small" id="howToBtn">How to Play</a>
+    </div>
+  </header>
+
+  <!-- Lead-capture form modal (shows before play) -->
+  <div id="leadModal" class="modal">
+    <div class="modal-box">
+      <h2>Join Shrurush VIP</h2>
+      <p>Enter a few details to start the Christmas game & win instant jewellery offers!</p>
+
+      <!-- NOTE: Replace "action" with your Google Form / Formspree / webhook URL (instructions below) -->
+      <form id="leadForm" method="POST" action="#" onsubmit="return onLeadSubmit(event)">
+        <label>Name
+          <input name="name" id="name" type="text" required placeholder="Your name">
+        </label>
+
+        <label>Phone (WhatsApp)
+          <input name="phone" id="phone" type="tel" required placeholder="+91XXXXXXXXXX">
+        </label>
+
+        <label>City / Area
+          <input name="city" id="city" type="text" placeholder="Pune / Hadapsar">
+        </label>
+
+        <label>Interested Category
+          <select name="category" id="category">
+            <option value="Rings">Rings</option>
+            <option value="Necklaces">Necklaces</option>
+            <option value="Earrings">Earrings</option>
+            <option value="Bracelets">Bracelets</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Submit & Play</button>
+          <button class="btn ghost" type="button" onclick="closeLead(false)">I want to play (skip)</button>
+        </div>
+
+        <small class="note">We respect your privacy. Offer valid in-store only. Show the code to redeem.</small>
+      </form>
+    </div>
+  </div>
+
+  <!-- How to play modal -->
+  <div id="howModal" class="modal">
+    <div class="modal-box">
+      <h3>How to Play</h3>
+      <ol>
+        <li>Submit your details → press Play.</li>
+        <li>Move the basket (touch drag / mouse) to catch falling items.</li>
+        <li>Catch jewellery or coupons to win offers — get a unique code.</li>
+        <li>Show the code at Shrurush store within 24 hours to redeem.</li>
+      </ol>
+      <div class="form-actions">
+        <button class="btn primary" onclick="closeHow()">Got it — Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game area -->
+  <main id="gameArea">
+    <div class="top-info">
+      <div class="lives">⏳ Event ends: 24 hours from win</div>
+      <div class="redeemed">Offers: Buy 2 Get 1 | Buy 5 Get 2 | 10% OFF</div>
+    </div>
+
+    <div id="playCanvas">
+      <!-- basket controlled by user -->
+      <div id="basket" class="basket"></div>
+      <!-- container for items -->
+      <div id="items"></div>
+
+      <!-- bottom controls for mobile -->
+      <div class="controls">
+        <button id="leftBtn" class="ctrl">◀</button>
+        <button id="playBtn" class="ctrl primary">Play</button>
+        <button id="rightBtn" class="ctrl">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reward popup -->
+  <div id="rewardPopup" class="overlay center hidden">
+    <div class="popup-card">
+      <h2>🎉 You Won!</h2>
+      <p id="winText" class="win-text"></p>
+      <p><strong>Code:</strong> <span id="winCode"></span></p>
+      <div class="form-actions">
+        <button id="showStoreBtn" class="btn primary" onclick="showStoreInfo()">Show in Store</button>
+        <button id="whatsappBtn" class="btn" onclick="openWhatsApp()">Message on WhatsApp</button>
+      </div>
+      <button class="btn ghost" onclick="closeReward()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>Visit: <a href="https://shrurush.com" target="_blank">shrurush.com</a></div>
+    <div>Contact: <a id="whatsappLink" href="#" target="_blank">WhatsApp</a></div>
+  </footer>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
